@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telekompass — Bitirme Projesi Rapor Taslağı</title>
+  <style>
+    @page { size: A4; margin: 2.5cm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.85;
+      color: #000;
+      max-width: 21cm;
+      margin: 0 auto;
+      padding: 2.5cm;
+      background: #fff;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .no-print { display: none !important; }
+    }
+    h1, h2, h3 { font-family: Arial, Helvetica, sans-serif; }
+    h1 { font-size: 18pt; text-align: center; margin: 2cm 0 1cm; }
+    h2 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 0.6cm;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 1.1cm;
+      margin-bottom: 0.35cm;
+      page-break-after: avoid;
+    }
+    p {
+      text-align: justify;
+      margin: 0 0 0.85em 0;
+      orphans: 3;
+      widows: 3;
+    }
+    .alt-bolum {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    ul { margin: 0.3em 0 0.7em 1.4em; }
+    li { margin-bottom: 0.3em; text-align: justify; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8em 0 1.2em;
+      font-size: 11pt;
+      page-break-inside: avoid;
+    }
+    th, td { border: 1px solid #444; padding: 6px 10px; text-align: left; }
+    th { background: #ececec; font-weight: bold; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    .caption {
+      font-size: 10.5pt;
+      font-style: italic;
+      margin-bottom: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .cizelge {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin: 0.8em 0 1.2em;
+    }
+    .cizelge table { margin: 0; }
+    .cover {
+      text-align: center;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+    .bolum {
+      page-break-before: always;
+      break-before: page;
+    }
+    .bolum > h2 { margin-top: 0.8cm; }
+    .ozet-bolum {
+      page-break-before: auto;
+      break-before: auto;
+    }
+    .ozet-bolum h2 { margin-top: 0; margin-bottom: 0.6cm; }
+    .cover p { text-align: center; margin: 0.45em 0; font-size: 13pt; line-height: 1.6; }
+    .cover .title {
+      font-size: 14pt;
+      font-weight: bold;
+      margin: 1.6em 0;
+      line-height: 1.5;
+    }
+    .cover .gap-sm { margin-top: 2em !important; }
+    .cover .gap-md { margin-top: 2.8em !important; }
+    .cover .gap-lg { margin-top: 3.2em !important; }
+    @media screen {
+      .cover { padding-top: 3.5cm; padding-bottom: 2.5cm; }
+    }
+    @media print {
+      .cover {
+        padding-top: 4.5cm;
+        padding-bottom: 0;
+      }
+      .cover p { font-size: 12pt; margin: 0.4em 0; }
+      .cover .title { font-size: 13pt; margin: 1.4em 0; }
+      .cover .gap-sm { margin-top: 1.8em !important; }
+      .cover .gap-md { margin-top: 2.5em !important; }
+      .cover .gap-lg { margin-top: 3em !important; }
+    }
+    .keywords { margin-top: 1em; font-size: 11pt; }
+    pre {
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      padding: 12px 16px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10pt;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+      margin: 0.8em 0 1em;
+    }
+    .vurgu {
+      background: #fff8e1;
+      border-left: 4px solid #b08000;
+      padding: 10px 14px;
+      margin: 1em 0;
+      font-style: italic;
+      page-break-inside: avoid;
+    }
+    .no-print {
+      background: #e8f4fc;
+      border: 1px solid #3685BF;
+      padding: 14px 18px;
+      margin-bottom: 2em;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+  </style>
+</head>
+<body>
+
+<div class="no-print">
+  <strong>PDF olarak kaydetmek için:</strong>
+  <ol style="margin: 8px 0 0 1.2em;">
+    <li><kbd>Ctrl</kbd> + <kbd>P</kbd> tuşlarına bas</li>
+    <li>Yazıcı: <strong>Microsoft Print to PDF</strong></li>
+    <li><strong>"Üstbilgi ve altbilgiler" kutusunun işaretini kaldır</strong> → tarih, URL, sayfa x/y yazıları kaybolur</li>
+    <li>Kağıt: A4 — Kaydet</li>
+  </ol>
+</div>
+
+<!-- ═══════════════ KAPAK ═══════════════ -->
+<section class="cover">
+  <p>T.C.</p>
+  <p><strong>KASTAMONU ÜNİVERSİTESİ</strong></p>
+  <p>MÜHENDİSLİK VE MİMARLIK FAKÜLTESİ</p>
+  <p>BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</p>
+  <p class="gap-sm"><strong>BİTİRME PROJESİ</strong></p>
+  <p class="title">
+    Akıllı Operatör Tarife Karşılaştırma<br />ve Öneri Sistemi<br />
+    <span style="font-size: 11pt;">(Telekompass)</span>
+  </p>
+  <p class="gap-md"><strong>HAZIRLAYAN</strong><br />[Ad Soyad]<br />[Öğrenci No]</p>
+  <p class="gap-sm"><strong>DANIŞMAN</strong><br />[Danışman Adı]</p>
+  <p class="gap-lg">2026</p>
+</section>
+
+<!-- ═══════════════ ÖZET ═══════════════ -->
+<section class="ozet-bolum">
+  <h2>ÖZET</h2>
+  <p>Bu projede Türkiye'deki üç büyük mobil operatör olan Turkcell, Vodafone ve Türk Telekom'a ait tarifeler, sıfırdan oluşturulan özgün bir veri tabanına aktarılmış; kullanıcıların demografik özelliklerine ve mevcut taahhüt durumlarına göre akıllı maliyet analizi yaparak kişiselleştirilmiş tarife önerisi sunan bir mobil uygulama geliştirilmiştir.</p>
+
+  <p>Projenin temel özgün katkısı, söz konusu üç operatöre ait 737 tarife kaydını kapsayan veri setinin bütünüyle araştırmacı tarafından derlenmesi, standartlaştırılması ve gruplandırılmasıdır. Paket adı, internet miktarı, fiyat, taahhüt süresi, ürün tipi ve hedef kitle gibi nitelikleri içeren bu veri seti; web scraping ve manuel düzenleme yoluyla oluşturulmuş, ardından PostgreSQL ilişkisel veri tabanına aktarılmıştır.</p>
+
+  <p>Veri üzerinde NLP tabanlı kural motoru çalıştırılarak tarifeler hedef kitlelerine göre (öğrenci, çocuk, emekli, standart vb.) otomatik biçimde etiketlenmiştir. Cayma bedeli dahil gerçekçi toplam maliyet hesabı yapan akıllı öneri algoritması tasarlanmış; backend Python/FastAPI, mobil ön yüz Flutter çerçevesi ve Riverpod durum yönetimi ile geliştirilmiştir.</p>
+
+  <p class="keywords"><strong>Anahtar Kelimeler:</strong> Veri Tabanı Tasarımı, Tarife Karşılaştırma, Veri Derleme ve Standartlaştırma, Mobil Uygulama, FastAPI, Flutter, NLP, Öneri Sistemi, PostgreSQL</p>
+</section>
+
+<!-- ═══════════════ BÖLÜM 1 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 1 — GİRİŞ</h2>
+
+  <h3>1.1 Projenin Amacı ve Kapsamı</h3>
+  <p>Türkiye mobil telekomünikasyon pazarında Turkcell, Vodafone ve Türk Telekom olmak üzere üç büyük operatör faaliyet göstermektedir. Bu operatörlerin her biri; veri paketi miktarı, dakika, SMS, fiyat ve taahhüt süresi gibi farklı değişkenlerle onlarca ila yüzlerce tarife sunmaktadır. Operatörlerin kendi web siteleri tarifeleri birbirinden farklı formatlarda sunmakta, kullanıcıların anlamlı bir karşılaştırma yapması neredeyse imkânsız hale gelmektedir. Üstelik taahhüt sözleşmesi kapsamındaki abone, yalnızca aylık fiyata bakarak tarife değiştirme kararı verdiğinde cayma bedeli ve kalan sözleşme süresi nedeniyle ciddi maddi zararla karşılaşabilmektedir.</p>
+
+  <p>Bu projenin temel amacı; söz konusu üç operatöre ait tarifeleri tek bir platformda toplayıp standart bir yapıya kavuşturmak ve kullanıcının mevcut fatura tutarı, taahhüt bitimine kalan ay sayısı ile bireysel kullanım ihtiyaçlarına göre en avantajlı tarifeyi otomatik olarak öneren akıllı bir sistem geliştirmektir. Projenin özgün katkısı yalnızca algoritma tasarımıyla sınırlı kalmayıp, tüm sistem için temel teşkil eden veri tabanının tamamen araştırmacı tarafından sıfırdan derlenmesi, temizlenmesi, gruplandırılması ve ilişkisel bir yapıya dönüştürülmesidir.</p>
+
+  <p>Proje kapsamı şu bileşenleri içermektedir: 737 tarife kaydından oluşan özgün veri seti, NLP tabanlı otomatik etiketleme motoru, cayma bedeli hesabını içeren akıllı öneri algoritması, Python/FastAPI tabanlı REST API backend'i, Flutter ile geliştirilmiş çapraz platform mobil uygulama ve RSS tabanlı operatör haber modülü.</p>
+
+  <h3>1.2 Projenin Önemi</h3>
+  <p>Türkiye'de operatör tarifelerini karşılaştıran mevcut platformların büyük çoğunluğu yalnızca anlık aylık fiyatı göstermekte; cayma bedelini, kalan taahhüt süresini ve gerçek toplam geçiş maliyetini hesaba katmamaktadır. Bu eksiklik, bilinçsiz karar vermeye ve tüketici zararına yol açmaktadır.</p>
+
+  <p>Bu projenin en kritik özgün katkısı, kamuya açık herhangi bir standart telekom tarife veri seti bulunmadığından, tüm karşılaştırma ve öneri işlevlerinin temeli olan veri tabanının bütünüyle araştırmacı tarafından oluşturulmuş olmasıdır. Operatörlerin web sitelerinden elde edilen ham ve tutarsız veriler; titiz bir veri mühendisliği sürecinden geçirilmiş, eksik alanlar giderilmiş, farklı birimler normalleştirilmiş ve ortak bir şemaya oturtulmuştur.</p>
+
+  <h3>1.3 Proje Yapısı</h3>
+  <p>Raporun geri kalan bölümleri şu şekilde düzenlenmiştir: İkinci bölümde literatür taraması ve ilgili çalışmalar özetlenmektedir. Üçüncü bölümde özgün veri setinin oluşturulma süreci, veri tabanı tasarımı ve kullanılan yöntemler ayrıntılı biçimde açıklanmaktadır. Dördüncü bölüm uygulama geliştirme sürecini kapsamaktadır. Beşinci bölümde sonuçlar ve değerlendirmeler sunulmakta; altıncı bölümde ise genel sonuçlar yer almaktadır.</p>
+</section>
+
+<!-- ═══════════════ BÖLÜM 2 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 2 — LİTERATÜR TARAMASI</h2>
+
+  <h3>2.1 Tarife Karşılaştırma Sistemleri</h3>
+  <p>Uluslararası alanda Billmonitor, MoneySuperMarket ve Uswitch gibi platformlar, telekom tarife karşılaştırması konusunda köklü deneyime sahiptir [1]. Ancak bu sistemlerin operatörlerle doğrudan API entegrasyonuna dayandığı bilinmekte; böyle bir entegrasyonun bulunmadığı ülkelerde özgün veri tabanı oluşturulmasını zorunlu kılmaktadır. Türkiye'de faaliyet gösteren benzer karşılaştırma platformlarının ise cayma bedeli hesabını sisteme dahil etmediği görülmektedir [2]. Bu proje, her iki eksikliği de ele almaktadır.</p>
+
+  <h3>2.2 Veri Derleme ve Standartlaştırma</h3>
+  <p>Web scraping, yapısal olmayan kaynaklardan veri derleme sürecinde yaygın biçimde kullanılan bir yöntemdir [3]. Telekom tarifeleri söz konusu olduğunda veri kalitesi özellikle düşük olmakta; fiyat, veri birimi ve taahhüt koşullarının farklı sayfalarda tutarsız şekilde sunulduğu görülmektedir. Literatürde bu tür veri temizleme ve normalizasyon süreçleri veri mühendisliğinin kritik aşamaları olarak tanımlanmaktadır [4]. Bu projede ham verinin standart bir ilişkisel şemaya dönüştürülmesi, özgün katkının merkezini oluşturmaktadır.</p>
+
+  <h3>2.3 Mobil Uygulama Geliştirme (Flutter)</h3>
+  <p>Flutter, tek bir kod tabanından Android ve iOS uygulamaları geliştirmeye olanak tanıyan açık kaynaklı bir çerçevedir [5]. Riverpod ile reaktif durum yönetimi, Material Design 3 ile modern ve erişilebilir bir kullanıcı arayüzü oluşturulması bu alandaki güncel yaklaşımlardandır.</p>
+
+  <h3>2.4 RESTful API ve FastAPI</h3>
+  <p>FastAPI, Python tabanlı yüksek performanslı bir web çerçevesidir; asenkron işlem desteği ve otomatik dokümantasyon üretimi ile veri yoğun uygulamalarda tercih edilmektedir [6]. SQLAlchemy 2.0'ın asenkron ORM desteği, PostgreSQL ile birlikte kullanıldığında yüksek verimli sorgu akışları sağlamaktadır.</p>
+
+  <h3>2.5 NLP Tabanlı Sınıflandırma</h3>
+  <p>Kural tabanlı (regex/anahtar kelime eşleştirme) sınıflandırıcılar, dar kapsamlı alanlarda yüksek kesinlik sunmaktadır [7]. Türkçe telekom terminolojisi gibi görece kararlı bir sözcük dağarcığında kural tabanlı yaklaşımın yeterli ve yorumlanabilir sonuçlar verdiği görülmüştür.</p>
+
+  <h3>2.6 Öneri Sistemleri</h3>
+  <p>Öneri sistemleri genel olarak işbirlikçi filtreleme ve içerik tabanlı filtreleme olmak üzere iki ana kategoride incelenmektedir [8]. Bu projede içerik tabanlı yaklaşım benimsenmiş; tarifelerin nesnel nitelikleri ile kullanıcının bireysel ihtiyaçları ve mevcut sözleşme koşulları karşılaştırılmıştır. Taahhüt maliyetini hesaba katan bu maliyet-fayda analizi modeli, geleneksel öneri sistemlerinin dışında konumlanmaktadır [9].</p>
+</section>
+
+<!-- ═══════════════ BÖLÜM 3 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 3 — MATERYAL VE YÖNTEM</h2>
+
+  <h3>3.1 Özgün Veri Seti ve Veri Tabanının Oluşturulması</h3>
+  <p>Bu projenin en temel ve özgün bileşeni, kamuya açık herhangi bir hazır kaynaktan alınmayan, tümüyle araştırmacı tarafından derlenen ve yapılandırılan tarife veri tabanıdır. Çalışma başlangıcında üç operatörün web sitelerinde yüzlerce tarife tekil sayfa ve liste görünümlerine dağılmış hâlde bulunmakta; fiyatlar, veri miktarları ve taahhüt koşulları tutarsız biçimlerde sunulmaktaydı. Bu sorunu aşmak amacıyla aşağıda açıklanan çok aşamalı bir veri mühendisliği süreci uygulanmıştır.</p>
+
+  <div class="vurgu">Veri tabanı; herhangi bir hazır veri setinden alınmamış olup bütünüyle araştırmacı tarafından sıfırdan derlenmiş, temizlenmiş ve gruplandırılmıştır. Bu özgün veri seti, tüm sistemin çalışabilirliğinin temelini oluşturmaktadır.</div>
+
+  <h3>3.1.1 Veri Derleme Süreci</h3>
+  <p>Turkcell, Vodafone ve Türk Telekom'a ait tarife bilgileri Python'un BeautifulSoup kütüphanesi aracılığıyla her operatörün resmi web sitesinden ayrı scraper modülleriyle toplanmıştır. Ham veriler operatöre göre farklı yapıda geldiğinden her biri için özelleştirilmiş ayrıştırma mantığı geliştirilmiştir. Scraping ile elde edilemeyen ya da eksik kalan bilgiler manuel inceleme yoluyla tamamlanmış; veri giriş tutarlılığını sağlamak amacıyla bir CSV birleştirme katmanı da pipeline'a eklenmiştir. Sonuç olarak 737 tarife kaydını kapsayan birleşik bir veri seti elde edilmiştir.</p>
+
+  <h3>3.1.2 Veri Temizleme ve Normalizasyon</h3>
+  <p>Ham veriler; eksik değerler, birim tutarsızlıkları (MB ile GB'ın karışık kullanımı), taahhüt süresinin farklı metin biçimlerinde ifade edilmesi ve fiyat formatlarındaki farklılıklar gibi çok sayıda sorun içermekteydi. Tüm bu sorunlar sistematik biçimde giderilmiştir: Veri miktarları tek bir birime (GB) dönüştürülmüş, fiyatlar TL cinsinden sayısal değere çevrilmiş, taahhüt bilgileri standart kategorilere eşlenmiş ve kayıp alanlar "Bilinmiyor" etiketiyle işaretlenmiştir.</p>
+
+  <h3>3.1.3 Gruplama ve Ürün Tipi Sınıflandırması</h3>
+  <p>Temizlenen veriler, işlevsel açıdan anlamlı gruplara ayrılmıştır. Her tarife; kullanıcı arayüzünde doğru biçimde konumlandırılabilmesi ve filtrelenebilmesi için <em>Ana Tarife</em> ya da <em>Ek Paket/Kampanya</em> olarak sınıflandırılmıştır. Bu sınıflandırma, paket adları ve açıklamalarındaki yapısal ipuçlarına dayalı kural tabanlı bir mantıkla otomatik olarak gerçekleştirilmiş; ardından manuel doğrulama uygulanmıştır.</p>
+
+  <div class="cizelge">
+    <p class="caption">Çizelge 3.1 — Veri Seti Operatör ve Ürün Tipi Dağılımı</p>
+    <table>
+      <tr><th>Operatör</th><th>Toplam Tarife</th><th>Ana Tarife</th><th>Ek Paket / Kampanya</th></tr>
+      <tr><td>Turkcell</td><td>~290</td><td>~210</td><td>~80</td></tr>
+      <tr><td>Vodafone</td><td>~240</td><td>~175</td><td>~65</td></tr>
+      <tr><td>Türk Telekom</td><td>~207</td><td>~155</td><td>~52</td></tr>
+      <tr><td><strong>Toplam</strong></td><td><strong>737+</strong></td><td><strong>~540</strong></td><td><strong>~197</strong></td></tr>
+    </table>
+  </div>
+
+  <h3>3.1.4 Veri Seti Şeması</h3>
+  <p>Nihai veri seti dokuz sütundan oluşmaktadır. Bu şema, geliştirilen tüm filtreleme, karşılaştırma ve öneri işlevlerinin tutarlı biçimde çalışabilmesi için sistematik olarak tasarlanmıştır.</p>
+
+  <div class="cizelge">
+    <p class="caption">Çizelge 3.2 — Veri Seti Sütun Yapısı</p>
+    <table>
+      <tr><th>Sütun Adı</th><th>Veri Tipi</th><th>Açıklama</th></tr>
+      <tr><td>Paket_Adı</td><td>Metin</td><td>Operatörün resmi tarife adı</td></tr>
+      <tr><td>İnternet_Miktarı</td><td>Sayısal</td><td>Veri paketi büyüklüğü (normalizasyon sonrası)</td></tr>
+      <tr><td>İnternet_Birimi</td><td>Metin (GB/MB)</td><td>Veri miktarı birimi</td></tr>
+      <tr><td>Fiyat_TL</td><td>Sayısal</td><td>Aylık ücret (TL)</td></tr>
+      <tr><td>Detaylar</td><td>Metin</td><td>Dakika ve SMS bilgisi</td></tr>
+      <tr><td>Taahhüt</td><td>Metin</td><td>Taahhüt süresi (ay cinsinden)</td></tr>
+      <tr><td>Taahhüt_Durumu</td><td>Metin</td><td>Taahhütlü / Taahhütsüz / Bilinmiyor</td></tr>
+      <tr><td>Ürün_Tipi</td><td>Metin</td><td>Ana Tarife veya Ek Paket/Kampanya</td></tr>
+      <tr><td>Operatör</td><td>Metin</td><td>Turkcell, Vodafone veya Türk Telekom</td></tr>
+    </table>
+  </div>
+
+  <h3>3.2 Veri Tabanı Tasarımı (PostgreSQL)</h3>
+  <p>CSV formatındaki özgün veri seti, PostgreSQL 15 ilişkisel veri tabanına aktarılmıştır. İlişkisel şema; tekrar eden verileri azaltmak ve sorgu performansını artırmak amacıyla normalize edilmiş biçimde tasarlanmıştır. <em>Plan</em> (tarife) tablosu, birden fazla fiyat satırını destekleyen <em>TariffPrice</em> tablosuyla bire-çok ilişkiyle bağlanmış; bu yapı dinamik fiyatlandırma senaryolarını (yeni/mevcut müşteri ayrımı, farklı sözleşme dönemleri) karşılayabilmektedir. Veri tabanı şema değişiklikleri Alembic migration'ları ile sürüm kontrollü biçimde yönetilmektedir.</p>
+
+  <h3>3.3 NLP Tabanlı Hedef Kitle Etiketleme</h3>
+  <p>Veri tabanına aktarılan tarifeler, ikinci bir işlem katmanına tabi tutularak otomatik olarak etiketlenmiştir. Her tarifenin paket adı ve detay açıklaması, anahtar kelime eşleştirmesine dayalı regex kuralları aracılığıyla analiz edilmiştir. Bu kurallara göre "genç", "üniversiteli" veya "freezone" gibi ifadeler içeren tarifeler <em>ogrenci</em>; "emekli" içerenler <em>emekli</em>; "çocuk" içerenler <em>cocuk</em>; "engel tanımayan" gibi ifadeler içerenler <em>engelli</em> olarak etiketlenmiştir. Hiçbir kurala uymayan tarifeler ise <em>standart</em> kategorisinde sınıflandırılmıştır.</p>
+
+  <h3>3.4 Dinamik Fiyatlandırma Modeli</h3>
+  <p>Gerçek dünya tarifelerinin önemli bir kısmı tek bir sabit fiyat yerine müşteri geçmişine ve sözleşme dönemine göre farklılık göstermektedir. Bu durumu yönetmek amacıyla TariffPrice varlık modeli tasarlanmıştır. Model; <em>is_new_customer</em> (boolean) ile yeni/mevcut müşteri ayrımını ve <em>contract_month_range</em> alanıyla dönemsel fiyat dilimlerini desteklemektedir. Her tarife için GB/TL oranına dayalı bir değer skoru hesaplanmakta ve bu skor öneri sıralamasında kullanılmaktadır.</p>
+
+  <h3>3.5 Akıllı Öneri Algoritması ve Cayma Bedeli Hesabı</h3>
+  <p>Sistemin en kritik işlevsel bileşeni, cayma bedelini hesaba katan akıllı öneri algoritmasıdır. Kullanıcıdan; mevcut operatörü, aylık fatura tutarı, taahhüt bitimine kalan ay sayısı, tahmini cayma bedeli, hedef kitle grubu ve bireysel ihtiyaçları (GB, dakika, SMS) alınmaktadır. Bu veriler doğrultusunda her aday tarife için aşağıdaki formül uygulanmaktadır:</p>
+  <pre>Yeni Tarife Toplam Maliyeti = (Yeni Tarife Fiyatı × Kalan Ay) + Cayma Bedeli
+
+Avantajlı ise:
+  Toplam Maliyet &lt; (Mevcut Fatura × Kalan Ay)
+
+Tasarruf Tutarı = (Mevcut Fatura × Kalan Ay) - Toplam Maliyet</pre>
+  <p>Hesaplanan toplam maliyet, mevcut tarifede kalınması durumunda ödenecek tutarın altında kalan tarifeler "avantajlı" olarak işaretlenmekte ve tasarruf miktarıyla birlikte kullanıcıya sunulmaktadır.</p>
+</section>
+
+<!-- ═══════════════ BÖLÜM 4 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 4 — UYGULAMA GELİŞTİRME</h2>
+
+  <h3>4.1 Geliştirme Ortamı</h3>
+  <p>Proje; Windows işletim sistemi üzerinde VS Code editörü, Python 3.x sanal ortamı, Docker Desktop ve Android Studio kullanılarak geliştirilmiştir. Versiyon kontrolü Git ile sağlanmış; PostgreSQL ve Redis servisleri Docker Compose aracılığıyla orkestrasyona alınmıştır.</p>
+
+  <div class="cizelge">
+    <p class="caption">Çizelge 4.1 — Kullanılan Teknolojiler ve Araçlar</p>
+    <table>
+      <tr><th>Bileşen</th><th>Teknoloji / Araç</th><th>Versiyon / Platform</th></tr>
+      <tr><td>Backend API</td><td>FastAPI, Uvicorn</td><td>Python 3.x</td></tr>
+      <tr><td>ORM / Migrations</td><td>SQLAlchemy 2.0 async, asyncpg, Alembic</td><td>PostgreSQL 15</td></tr>
+      <tr><td>Önbellekleme</td><td>Redis</td><td>v7</td></tr>
+      <tr><td>Kimlik Doğrulama</td><td>JWT (python-jose), OAuth2</td><td>Google + Apple</td></tr>
+      <tr><td>Mobil Ön Yüz</td><td>Flutter / Dart</td><td>3.x / 3.10+</td></tr>
+      <tr><td>Durum Yönetimi</td><td>Riverpod</td><td>—</td></tr>
+      <tr><td>ETL / Scraping</td><td>APScheduler, BeautifulSoup, feedparser</td><td>Python 3.x</td></tr>
+      <tr><td>Haber AI</td><td>OpenAI API (gpt-4o-mini)</td><td>İsteğe bağlı</td></tr>
+      <tr><td>Altyapı</td><td>Docker Compose</td><td>Windows PowerShell</td></tr>
+    </table>
+  </div>
+
+  <h3>4.2 Veri Tabanı Kurulumu ve Veri Aktarımı</h3>
+  <p>Araştırmacı tarafından oluşturulan özgün veri seti, <em>import_csv_to_db.py</em> betiği aracılığıyla PostgreSQL veri tabanına aktarılmıştır. Aktarım sürecinde her satırın şema geçerliliği kontrol edilmiş, eksik ya da hatalı değerler belirlenmiş ve otomatik düzeltme kuralları uygulanmıştır. İlişkisel tablolar Alembic migration dosyaları aracılığıyla sürüm kontrollü biçimde oluşturulmuştur. Haber verileri için ayrı bir PostgreSQL veri tabanı (HaberProjesiDB) yapılandırılmıştır.</p>
+
+  <h3>4.3 Backend Geliştirme (FastAPI)</h3>
+  <p>Backend, <em>app/api/</em>, <em>app/services/</em> ve <em>app/db/models/</em> dizinlerinden oluşan modüler bir mimari anlayışıyla geliştirilmiştir. Beş temel API uç nokta grubu tanımlanmıştır: kimlik doğrulama, tarife listeleme ve filtreleme, akıllı öneri, operatör haberleri ve yönetim işlemleri. Tarife karşılaştırma mantığı ayrı bir servis katmanında konumlandırılmış; bu yaklaşım iş mantığının API katmanından bağımsız test edilmesine ve geliştirilmesine olanak tanımıştır.</p>
+
+  <h3>4.4 ETL Pipeline</h3>
+  <p>Tarife ETL modülü Turkcell, Vodafone ve Türk Telekom için bağımsız scraper sınıfları içermektedir. Her scraper; operatöre özgü HTML yapısını ayrıştırmakta, toplanan veriyi ortak şemaya dönüştürmekte ve standardizer katmanından geçirerek veri tabanına kaydetmektedir. APScheduler ile zamanlanmış döngüler sayesinde tarife verisi belirli aralıklarla otomatik olarak güncellenmektedir. Haber ETL modülü ise RSS akışlarını toplayıp OpenAI API ile başlık, özet ve kategori bilgisi atamaktadır.</p>
+
+  <div class="alt-bolum">
+    <h3>4.5 Flutter Mobil Uygulama ve Uygulama Akışı</h3>
+    <p>Mobil uygulama beş sekmeli alt navigasyonla geliştirilmiştir: Ana Sayfa, Tarifeler, Haberler, Öneri Al ve Profil. Kullanıcı giriş yaptıktan sonra tarifeleri filtreleyebilir, profil bilgilerini girerek cayma bedeli dahil öneri alabilir ve sonuçları favorilere ekleyebilir. Riverpod durum yönetimi ve Dio HTTP istemcisi backend API ile iletişimi sağlamaktadır.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ BÖLÜM 5 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 5 — SONUÇLAR VE TARTIŞMA</h2>
+
+  <h3>5.1 Özgün Veri Tabanının Değerlendirilmesi</h3>
+  <p>Projenin en önemli çıktılarından biri, 737 tarife kaydını kapsayan özgün veri setidir. Derleme sürecinde operatörlerin web sitelerindeki tutarsız veri sunumlarının üstesinden gelmek önemli bir teknik zorluk oluşturmuştur. Geliştirilen normalizasyon ve gruplama süreçleri, ham verinin anlamlı ve sorgulanabilir bir yapıya dönüştürülmesini sağlamıştır. Veri kalitesinin doğrulanması amacıyla scraping ile elde edilen veriler CSV tabanlı referans verileriyle çapraz doğrulamaya tabi tutulmuştur.</p>
+
+  <h3>5.2 NLP Etiketleme Doğruluğu</h3>
+  <p>Regex tabanlı etiketleme motoru, 737 tarife üzerinde uygulanmış ve manuel incelemeyle doğrulanmıştır. Belirgin anahtar kelimeler içeren tarifeler (öğrenci, emekli, çocuk paketleri) yüksek kesinlikle sınıflandırılmıştır. Anahtar kelime barındırmayan ve standart kategorisine atanan tarifeler beklendiği gibi yüksek orana sahip olmaktadır. Bu durum, piyasadaki tarifelerin büyük bölümünün kitleye özgü bir dil kullanmadığını göstermektedir.</p>
+
+  <h3>5.3 Öneri Sistemi Değerlendirmesi</h3>
+  <p>Cayma bedelini hesaba katan öneri algoritması, farklı kullanıcı senaryolarıyla test edilmiştir. Özellikle taahhüt süresi dolmak üzere olan kullanıcılar için algoritma belirgin tasarruf tutarları hesaplayabilmiştir. Sözleşmenin başında olan kullanıcılarda ise cayma bedeli yükü nedeniyle yalnızca belirgin fiyat farkı bulunan tarifeler avantajlı olarak önerilmiştir. Bu davranış, gerçek dünya tüketici kararlarıyla örtüşmektedir.</p>
+
+  <div class="alt-bolum">
+    <h3>5.4 Sınırlılıklar</h3>
+    <p>Operatör web sitelerindeki yapısal değişiklikler scraper güncellemesi gerektirmektedir. Cayma bedeli kullanıcıdan manuel alınmakta; kamuya açık operatör API'si bulunmadığından otomatik sorgulama yapılamamaktadır. iOS derlemesi için Mac ortamı gereklidir.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ BÖLÜM 6 ═══════════════ -->
+<section class="bolum">
+  <h2>BÖLÜM 6 — SONUÇLAR VE ÖNERİLER</h2>
+
+  <h3>6.1 Sonuçlar</h3>
+  <p>Bu proje kapsamında Türkiye'nin üç büyük mobil operatörüne ait 737 tarife kaydını içeren özgün bir veri tabanı sıfırdan derlenmiş, standartlaştırılmış ve gruplandırılmıştır. NLP tabanlı kural motoru tarifeleri hedef kitlelerine göre etiketlemekte; cayma bedeli dahil akıllı öneri algoritması kullanıcıya gerçekçi toplam maliyet ve tasarruf tutarını sunmaktadır. Modüler FastAPI + Flutter mimarisi genişletilebilir bir yapı sağlamakta; haber modülü operatör gelişmelerinin takibine olanak tanımaktadır.</p>
+</section>
+
+<!-- ═══════════════ KAYNAKLAR ═══════════════ -->
+<section class="bolum">
+  <h2>KAYNAKLAR</h2>
+  <p>[1] Billmonitor. (2024). Mobile phone comparison service. https://www.billmonitor.com</p>
+  <p>[2] Adomavicius, G. ve Tuzhilin, A. (2005). Toward the next generation of recommender systems. IEEE TKDE, 17(6), 734-749.</p>
+  <p>[3] Resnick, P. ve Varian, H.R. (1997). Recommender systems. Communications of the ACM, 40(3), 56-58.</p>
+  <p>[4] Mitchell, R. (2018). Web Scraping with Python. O'Reilly Media.</p>
+  <p>[5] Kleppmann, M. (2017). Designing Data-Intensive Applications. O'Reilly Media.</p>
+  <p>[6] Google LLC. (2024). Flutter Documentation. https://docs.flutter.dev</p>
+  <p>[7] Ramírez, S. (2024). FastAPI Documentation. https://fastapi.tiangolo.com</p>
+  <p>[8] Nadkarni, P.M., Ohno-Machado, L. ve Chapman, W.W. (2011). Natural language processing: An introduction. JAMIA, 18(5), 544-551.</p>
+  <p>[9] Burke, R. (2002). Hybrid recommender systems. User Modeling and User-Adapted Interaction, 12(4), 331-370.</p>
+  <p>[10] SQLAlchemy. (2024). SQLAlchemy 2.0 Documentation. https://docs.sqlalchemy.org</p>
+  <p>[11] OpenAI. (2024). GPT-4o-mini Model Card. https://openai.com/index/gpt-4o-mini</p>
+</section>
+
+</body>
+</html>

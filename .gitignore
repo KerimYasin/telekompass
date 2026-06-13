@@ -1,0 +1,55 @@
+# ── Gizli dosyalar (asla commit etmeyin) ────────────────────────────────────
+.env
+.env.local
+backend/.env
+mobile/telekompass_mobile/.env
+!.env.example
+!**/.env.example
+
+# ── Python ──────────────────────────────────────────────────────────────────
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+htmlcov/
+*.sqlite3
+*.db
+
+# ── Flutter / Dart ──────────────────────────────────────────────────────────
+mobile/telekompass_mobile/.dart_tool/
+mobile/telekompass_mobile/build/
+mobile/telekompass_mobile/.flutter-plugins
+mobile/telekompass_mobile/.flutter-plugins-dependencies
+mobile/telekompass_mobile/.pub-cache/
+mobile/telekompass_mobile/.pub/
+mobile/telekompass_mobile/**/ephemeral/
+mobile/telekompass_mobile/**/GeneratedPluginRegistrant.*
+mobile/telekompass_mobile/android/local.properties
+mobile/telekompass_mobile/android/app/debug/
+mobile/telekompass_mobile/android/app/profile/
+mobile/telekompass_mobile/android/app/release/
+mobile/telekompass_mobile/ios/Flutter/.last_build_id
+
+# ── Node / genel build ──────────────────────────────────────────────────────
+node_modules/
+build/
+dist/
+*.log
+
+# ── IDE & OS ─────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.code-workspace
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker-compose.override.yml

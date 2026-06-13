@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Yerel geliştirme: Flutter uygulaması Telekompass API için http kullanır
+  (emülatör: 10.0.2.2, masaüstü: 127.0.0.1, fiziksel cihaz: ağ içi IP).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

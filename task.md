@@ -1,0 +1,7 @@
+- [x] Add psycopg2-binary to requirements.txt
+- [x] Add HABER_DATABASE_URL to .env
+- [x] Parse environment variable in core/config.py
+- [x] Build synchronized database connector (haber_db.py)
+- [x] Map HaberNews SQLAlchemy and HaberNewsResponse Pydantic schemas
+- [x] Construct GET /api/v1/news endpoint logic
+- [x] Set allow_origins=["*"] in CORS middlewares

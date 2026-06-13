@@ -1,0 +1,93 @@
+services:
+  # ── Tekilleştirilmiş PostgreSQL (telekompass ve HaberProjesiDB içerecek) ──
+  postgres:
+    image: postgres:15-alpine
+    container_name: telekompass_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db_init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # POSTGRES_USER ve POSTGRES_DB .env dosyasından okunacak (örn. postgres ve postgres/telekompass)
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis ────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Telekompass Backend API ──────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Haber veritabanı URL'si artık ortak 'postgres' servisini işaret ediyor
+      HABER_DATABASE_URL: "postgresql+psycopg2://haber_scraper:${HABER_DB_PASSWORD:-change_me}@postgres:5432/HaberProjesiDB"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app:ro
+      # CSV tarife importu (import_csv_to_db.py → /data/...  yolu)
+      - ./tum_operatorler_tarifeler.csv/tum_operatorler_tarifeler.csv:/data/tum_operatorler_tarifeler.csv:ro
+
+  # ── Telekompass Tariff ETL (plans/operators scraper) ─────────────────────
+  etl:
+    build:
+      context: ./etl
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - ./etl:/etl:rw
+      - ./backend:/backend:ro
+      - ./tum_operatorler_tarifeler.csv/tum_operatorler_tarifeler.csv:/data/tum_operatorler_tarifeler.csv:ro
+
+  # ── Haber ETL (RSS news scraper) ─────────────────────────────────────────
+  haber-etl:
+    build:
+      context: ./haber_etl
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Eski haber-postgres yerine yeni ortak postgres'i işaret ediyoruz
+      HABER_DATABASE_URL: "postgresql+psycopg2://haber_scraper:${HABER_DB_PASSWORD:-change_me}@postgres:5432/HaberProjesiDB"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+
+volumes:
+  pgdata:
+  # haber_pgdata silindi çünkü artık tek veritabanı var.
